@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leopardo Cards 2027</title>
+<style>
+:root{--green:#08783e;--dark:#082b1b;--gold:#f5c542;--bg:#07150f;--panel:#10271c;--muted:#a9b9ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17472e,#07150f 58%);color:#f7fff8;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px;text-align:center;background:linear-gradient(120deg,#07532e,#0d8b48);border-bottom:3px solid var(--gold)}
+.logo{font-size:12px;letter-spacing:3px;color:#ffdf73;font-weight:900}.title{font-size:clamp(26px,6vw,42px);font-weight:1000;margin:5px 0}.sub{color:#e2f4e8;font-size:13px}
+main{max-width:1050px;margin:auto;padding:18px 14px 40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat,.panel{background:#10271ceF;border:1px solid #2c5c40;border-radius:16px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:22px;color:var(--gold)}
+nav{display:flex;gap:8px;overflow:auto;margin:12px 0 18px}button{border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;background:#1d4931;color:#fff;white-space:nowrap}button.active,button.primary{background:var(--gold);color:#1c281d}button:disabled{opacity:.4;cursor:not-allowed}
+h2{font-size:19px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.card{position:relative;min-height:220px;border-radius:16px;padding:10px;color:#172219;background:linear-gradient(145deg,#fff1b8,#d6a92e);border:3px solid #ffe27b;box-shadow:0 7px 18px #0006;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card.rare{background:linear-gradient(145deg,#d8f4ff,#55a8d5);border-color:#9be0ff}.card.epic{background:linear-gradient(145deg,#f0d8ff,#9956c8);border-color:#e5b4ff}.card.legend{background:linear-gradient(145deg,#fff0b0,#d77b22);border-color:#fff1a6}
+.card .ovr{position:absolute;top:8px;left:9px;font-size:25px;font-weight:1000}.card .flag{position:absolute;top:9px;right:9px;font-size:19px}.portrait{height:104px;margin:22px auto 3px;width:84px;border-radius:45px 45px 18px 18px;background:linear-gradient(#164c30,#071c12);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:1000;border:3px solid #ffffffaa}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.card .name{text-align:center;font-size:14px;font-weight:1000;line-height:1.1}.card .pos{text-align:center;font-size:10px;font-weight:800;letter-spacing:1px}.attrs{display:flex;justify-content:space-around;font-size:10px;font-weight:900;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.message{padding:10px;border-radius:10px;background:#183b28;color:#d8f5df;margin-top:12px;font-size:13px;min-height:40px}
+.packbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.pack{padding:18px;border:1px solid #527d5d;border-radius:16px;background:linear-gradient(145deg,#174b2e,#0c2117);text-align:center}.pack .packicon{font-size:45px}.pack h3{margin:8px 0}.pack p{font-size:12px;color:var(--muted)}
+.squad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(#176a3c,#0d482b);padding:14px;border-radius:16px;border:2px solid #79b47e}
+.slot{min-height:86px;border:1px dashed #c2e5c7;border-radius:10px;display:grid;place-items:center;text-align:center;padding:6px;font-size:12px;background:#092b1d99}.slot b{font-size:12px}.slot small{font-size:10px;color:#d1e8d5}
+.slot.empty{color:#b4d7bc}.wide{grid-column:1/-1}.hidden{display:none}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+footer{text-align:center;color:#829b8b;font-size:11px;padding:20px}
+.rewardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.reward{padding:16px;border:1px solid #527d5d;border-radius:15px;background:linear-gradient(145deg,#174b2e,#0c2117)}.reward .big{font-size:32px}.reward h3{margin:5px 0}.progress{height:8px;background:#06170f;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--gold)}
+.sellrow{display:flex;justify-content:center;margin-top:7px}.sellrow button{padding:7px 9px;font-size:11px;background:#7b3b27}
+@media(max-width:520px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:205px}.squad{gap:5px;padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CLUB ATLÉTICO BUCARAMANGA</div><div class="title">🐆 LEOPARDO CARDS 2027</div><div class="sub">Colecciona jugadores · Abre sobres · Forma tu equipo</div></header>
+<main>
+<div class="stats">
+ <div class="stat"><small>MONEDAS</small><b id="coins">1.000</b></div>
+ <div class="stat"><small>JUGADORES</small><b id="count">0</b></div>
+ <div class="stat"><small>MEDIA DEL XI</small><b id="average">—</b></div>
+</div>
+<nav>
+ <button class="active" data-tab="collection">Mis cartas</button>
+ <button data-tab="packs">Sobres</button>
+ <button data-tab="squad">Mi equipo</button>
+ <button data-tab="earn">Ganar monedas</button>
+ <button data-tab="matches">⚽ Partidos</button>
+ <button data-tab="legends">Ídolos y técnicos</button>
+ <button data-tab="squad2027">📋 Plantilla 2027</button>
+ <button data-tab="manager">🧑‍💼 Gestión</button>
+ <button data-tab="academy">🌱 Cantera</button>
+ <button data-tab="museum">🏛️ Museo</button>
+ <button data-tab="kits">👕 Uniformes</button>
+ <button data-tab="history">📜 Historia</button>
+ <button data-tab="trophies">🏆 Mi palmarés</button>
+ <button data-tab="account">💾 Mi progreso</button>
+</nav>
+<section id="collection" class="panel">
+ <div class="row"><h2>🃏 Mi colección</h2><span class="hint" id="collectionCount"></span></div>
+ <p class="hint">Toca una carta para añadirla o quitarla de tu once. Si tienes repetidas, podrás vender las copias adicionales.</p>
+ <div id="cards" class="cards"></div><div id="empty" class="hint">Todavía no tienes cartas. Ve a Sobres y abre tu primer paquete.</div>
+</section>
+<section id="packs" class="panel hidden">
+ <h2>🎁 Tienda de sobres</h2><p class="hint">Cada sobre contiene una ficha aleatoria. ¡Puedes conseguir cartas especiales!</p>
+ <div class="packbox">
+  <div class="pack"><div class="packicon">🟨</div><h3>Sobre Leopardo</h3><p>Una carta · Puede salir común, rara o épica.</p><b>250 monedas</b><div class="actions"><button class="primary" onclick="openPack(250)">Abrir sobre</button></div></div>
+  <div class="pack"><div class="packicon">🌟</div><h3>Sobre Dorado</h3><p>Una carta · Más posibilidades de conseguir una carta especial.</p><b>500 monedas</b><div class="actions"><button class="primary" onclick="openPack(500)">Abrir sobre</button></div></div>
+ </div>
+ <div id="packMessage" class="message">¡Buena suerte en tus sobres!</div><div id="newCard" style="margin-top:14px"></div>
+</section>
+<section id="squad" class="panel hidden">
+ <h2>🟢 Mi once titular</h2><p class="hint">Elige hasta 11 jugadores de tu colección. Pulsa una carta para asignarla a un espacio disponible.</p>
+ <div class="squad" id="pitch"></div>
+ <div class="actions"><button onclick="clearSquad()">Vaciar alineación</button><button class="primary" onclick="autoSquad()">Armar mejor XI</button></div>
+ <p class="hint">Formación visual 4-3-3 simplificada. La media se calcula con tus once seleccionados.</p>
+</section>
+<section id="matches" class="panel hidden">
+ <h2>⚽ Jugar competiciones</h2>
+ <p class="hint">Elige un torneo y juega con tu once. Los resultados se simulan según la media de tu equipo. Temporada ficticia 2027: los cruces y premios son parte del juego.</p>
+ <div class="packbox">
+  <div class="pack"><div class="packicon">🇨🇴</div><h3>Liga BetPlay</h3><p>Enfrenta a clubes colombianos. Gana puntos y monedas en cada jornada.</p><b>Premio: hasta 350 🪙</b><div class="actions"><button class="primary" onclick="startCompetition('liga')">Ver partidos</button></div></div>
+  <div class="pack"><div class="packicon">🏆</div><h3>Copa Colombia</h3><p>Rondas eliminatorias. Si ganas, avanzas hacia la final.</p><b>Premio: hasta 500 🪙</b><div class="actions"><button class="primary" onclick="startCompetition('copa')">Ver partidos</button></div></div>
+  <div class="pack"><div class="packicon">🌎</div><h3>Copa Libertadores</h3><p>Rivales internacionales inspirados en clubes participantes históricos.</p><b>Premio: hasta 600 🪙</b><div class="actions"><button class="primary" onclick="startCompetition('libertadores')">Ver partidos</button></div></div>
+  <div class="pack"><div class="packicon">🌎</div><h3>Copa Sudamericana</h3><p>Desafíos internacionales y premios especiales.</p><b>Premio: hasta 550 🪙</b><div class="actions"><button class="primary" onclick="startCompetition('sudamericana')">Ver partidos</button></div></div>
+ </div>
+ <div id="competitionArea" style="margin-top:16px"><div class="message">Selecciona una competición para ver tus próximos rivales.</div></div>
+ <div id="matchResult" class="message">¡Defiende los colores del Leopardo!</div>
+ <div id="seasonStats" class="message">📊 Balance de la temporada: 0 victorias · 0 empates · 0 derrotas</div>
+</section>
+<section id="legends" class="panel hidden">
+ <h2>🏆 Una leyenda por década</h2>
+ <p class="hint">Selección homenaje de referentes del Atlético Bucaramanga, organizada por décadas. Las valoraciones son ficticias y solo sirven para el juego; la década indica la etapa representativa elegida, no necesariamente toda su carrera.</p>
+ <div id="legendGallery" class="cards"></div>
+ <div class="pack" style="margin-top:14px"><div class="packicon">🏆</div><h3>Sobre Histórico</h3><p>Consigue una carta de una leyenda del Atlético Bucaramanga.</p><b>600 monedas</b><div class="actions"><button class="primary" onclick="openPack(600)">Abrir sobre histórico</button></div></div>
+ <div id="legendMessage" class="message">¡Colecciona a los grandes ídolos del Leopardo!</div>
+ <h2 style="margin-top:22px">🧠 Técnicos que dejaron huella</h2>
+ <p class="hint">Entrenadores relacionados con campañas importantes, ascensos o títulos del club.</p>
+ <div id="coachGallery" class="rewardgrid"></div>
+</section>
+<section id="squad2027" class="panel hidden">
+ <h2>📋 Plantilla con vínculo vigente para 2027</h2>
+ <p class="hint">Solo aparecen jugadores con vínculo contractual reportado más allá de diciembre de 2026. No añadimos rumores ni fichajes sin confirmación oficial. La plantilla puede cambiar con renovaciones y nuevos anuncios.</p>
+ <div id="confirmed2027" class="rewardgrid"></div>
+ <h2 style="margin-top:22px">⏳ Contratos que terminan en 2026</h2>
+ <p class="hint">Estos jugadores no se incluyen automáticamente en la plantilla 2027. Su continuidad depende de una renovación o nuevo acuerdo.</p>
+ <div id="expiring2026" class="rewardgrid"></div>
+ <p class="hint" style="margin-top:14px">Corte informativo: 14 de diciembre de 2026. Fuentes: Los Profes del Fútbol y bases de datos de mercado/plantilla. Los datos pueden cambiar si el club anuncia renovaciones.</p>
+</section>
+<section id="earn" class="panel hidden">
+ <h2>🪙 Centro de recompensas</h2>
+ <p class="hint">Completa actividades para conseguir monedas y seguir ampliando tu colección.</p>
+ <div class="rewardgrid">
+  <div class="reward"><div class="big">🎁</div><h3>Recompensa diaria</h3><p class="hint">Recibe 200 monedas una vez al día.</p><button class="primary" id="dailyBtn" onclick="claimDaily()">Reclamar 200</button></div>
+  <div class="reward"><div class="big">🏆</div><h3>Partido diario</h3><p class="hint">Juega un partido rápido y gana 100 monedas.</p><button class="primary" id="matchBtn" onclick="playDailyMatch()">Jugar partido</button></div>
+ </div>
+ <h2 style="margin-top:20px">📋 Misiones</h2><div id="missions" class="rewardgrid"></div>
+ <div id="earnMessage" class="message">¡Hay monedas esperando por ti!</div>
+</section>
+<section id="manager" class="panel hidden">
+ <h2>🧑‍💼 Director deportivo</h2>
+ <p class="hint">Administra el presupuesto ficticio de tu partida. Las operaciones son parte del juego y no representan fichajes reales.</p>
+ <div class="stats"><div class="stat"><small>PRESUPUESTO</small><b id="budgetView">1.000</b></div><div class="stat"><small>NIVEL DEL ESTADIO</small><b id="stadiumView">1</b></div><div class="stat"><small>AFICIÓN</small><b id="fansView">1.000</b></div></div>
+ <h3>🔁 Mercado de fichajes</h3><p class="hint">Jugadores ficticios generados para tu partida. Compra con monedas y agrégalos a tu colección.</p>
+ <div id="marketList" class="rewardgrid"></div>
+ <h3 style="margin-top:22px">🏟️ Mejoras del estadio</h3><div id="stadiumList" class="rewardgrid"></div>
+ <h3 style="margin-top:22px">📣 Crecer la afición</h3><div class="reward"><p class="hint">Invierte en campañas para atraer seguidores. Cada mejora aumenta la afición de tu club ficticio.</p><button class="primary" onclick="growFans()">Campaña de afición · 200 🪙</button><p id="fansMessage" class="hint"></p></div>
+ <div id="managerMessage" class="message">¡Toma buenas decisiones para hacer crecer al Leopardo!</div>
+</section>
+<section id="academy" class="panel hidden">
+ <h2>🌱 Cantera Leoparda</h2><p class="hint">Forma juveniles ficticios para tu partida. Cada promoción cuesta monedas y crea una carta nueva.</p>
+ <div class="reward"><div class="big">⚽</div><h3>Buscar una promesa</h3><p class="hint">Invierte 300 monedas para descubrir un juvenil con posición y valoración aleatorias.</p><button class="primary" onclick="scoutYouth()">Buscar juvenil · 300 🪙</button></div>
+ <div id="academyMessage" class="message">La próxima promesa puede convertirse en una estrella.</div>
+ <h3 style="margin-top:20px">Mis juveniles</h3><div id="youthList" class="rewardgrid"></div>
+</section>
+<section id="museum" class="panel hidden">
+ <h2>🏛️ Museo del Leopardo</h2><p class="hint">Una vitrina para recordar la historia real del club y los logros de tu propia partida.</p>
+ <div class="rewardgrid">
+  <article class="reward"><div class="big">⭐</div><h3>Primera estrella · 2024</h3><p class="hint">El primer título de Liga del Atlético Bucaramanga.</p></article>
+  <article class="reward"><div class="big">🥈</div><h3>Finalista · 1977</h3><p class="hint">Una de las campañas más recordadas del fútbol colombiano.</p></article>
+  <article class="reward"><div class="big">🐆</div><h3>Victoria ante Racing · 2025</h3><p class="hint">El histórico triunfo internacional en Avellaneda.</p></article>
+  <article class="reward"><div class="big">🏆</div><h3>Mis títulos</h3><p class="hint">Los campeonatos que ganes en tu propia partida aparecen en Mi palmarés.</p><button onclick="showTab('trophies')">Ver mi palmarés</button></article>
+ </div>
+ <h3 style="margin-top:20px">🎟️ Recuerdos desbloqueables</h3><p class="hint">Completa torneos y colecciona cartas para aumentar tu colección. Esta vitrina es decorativa y no altera los datos históricos.</p>
+ <div class="message">¡La historia del Leopardo merece su propio museo!</div>
+</section>
+<section id="kits" class="panel hidden">
+ <h2>👕 Uniformes del Leopardo</h2><p class="hint">Escoge el uniforme visual de tu equipo. Los diseños son conceptos de aficionado, no equipaciones oficiales.</p>
+ <div class="rewardgrid" id="kitGallery"></div><div id="kitMessage" class="message">Uniforme seleccionado: Local clásico.</div>
+</section>
+<section id="history" class="panel hidden">
+ <h2>📜 Historia del Atlético Bucaramanga</h2>
+ <p class="hint">Una mirada a los momentos que marcaron al Leopardo. Los datos históricos están separados de la temporada ficticia del juego.</p>
+ <div class="rewardgrid">
+  <article class="reward"><div class="big">📅</div><h3>11 de mayo de 1949 · Fundación</h3><p class="hint">Se constituyó la sociedad Club Atlético Bucaramanga S. A., con Rafael Chaberman y varios impulsores del fútbol santandereano.</p></article>
+  <article class="reward"><div class="big">🥈</div><h3>1977 · Primera final</h3><p class="hint">El Leopardo llegó a la final del campeonato colombiano y terminó como subcampeón frente a Santa Fe.</p></article>
+  <article class="reward"><div class="big">⭐</div><h3>15 de junio de 2024 · Primera estrella</h3><p class="hint">Bucaramanga consiguió su primer título de Liga en el fútbol profesional colombiano, tras superar a Independiente Santa Fe en la final.</p></article>
+  <article class="reward"><div class="big">🐆</div><h3>10 de abril de 2025 · El Cilindrazo</h3><p class="hint">Bucaramanga venció 2-1 a Racing Club en Avellaneda por la Libertadores. Luciano Pons y Fabián Sambueza marcaron los goles auriverdes.</p></article>
+ </div>
+ <h2 style="margin-top:20px">Fuentes para conocer más</h2>
+ <p class="hint"><a href="https://www.atleticobucaramanga.com.co/club" target="_blank" rel="noopener">Sitio oficial del club</a> · <a href="https://www.senalcolombia.tv/deportes/hechos-historicos-atletico-bucaramanga" target="_blank" rel="noopener">Señal Colombia: hechos históricos</a> · <a href="https://www.vanguardia.com/deportes/futbol/2026/04/10/un-ano-del-historico-cilindrazo-atletico-bucaramanga-doblego-a-racing/" target="_blank" rel="noopener">Vanguardia: el triunfo ante Racing</a></p>
+ <p class="hint">Nota: la final de 1977 y el subcampeonato de 1997 son campañas distintas; la primera estrella de Liga llegó en 2024.</p>
+</section>
+<section id="trophies" class="panel hidden">
+ <h2>🏆 Mi palmarés como director deportivo</h2>
+ <p class="hint">Estos son los títulos que consigues en TU partida. No cambian la historia real del Atlético Bucaramanga.</p>
+ <div id="careerTrophies" class="rewardgrid"></div>
+</section>
+<section id="account" class="panel hidden">
+ <h2>💾 Mi progreso y otros dispositivos</h2>
+ <p class="hint">Tu partida se guarda en este navegador. Para continuar en otro celular o computador, descarga una copia y luego impórtala en el otro dispositivo.</p>
+ <div class="reward">
+  <div class="big">📦</div><h3>Crear copia de seguridad</h3>
+  <p class="hint">Descarga tus monedas, cartas, once titular, torneos y palmarés en un archivo.</p>
+  <button class="primary" onclick="exportSave()">Descargar mi progreso</button>
+ </div>
+ <div class="reward" style="margin-top:12px">
+  <div class="big">📥</div><h3>Restaurar una partida</h3>
+  <p class="hint">Selecciona el archivo de respaldo que descargaste en el otro dispositivo. Esto reemplazará la partida abierta en este navegador.</p>
+  <input id="restoreFile" type="file" accept=".json,application/json" style="display:block;max-width:100%;margin:10px 0;color:#fff">
+  <button class="primary" onclick="importSave()">Importar mi progreso</button>
+ </div>
+ <div class="message">Por ahora no hay inicio de sesión con correo ni sincronización automática. No escribas tu correo o contraseña en esta versión: para tener cuentas reales se necesita configurar un servicio seguro en línea.</div>
+ <div id="accountMessage" class="message">Tus datos de juego permanecen guardados en tu dispositivo.</div>
+</section>
+<div id="toast" class="message">¡Bienvenido, director deportivo!</div>
+</main>
+<footer>Juego de afición no oficial. Atlético Bucaramanga · Temporada ficticia 2027 · Edición ampliada · Gestión, cantera, museo y uniformes.</footer>
+<script>
+const players=[
+ {name:"Emerson Batalla",pos:"ED",ovr:80,nat:"🇨🇴",rarity:"epic",pac:86,sho:78,pas:76,contract:"2028"},
+ {name:"Luciano Pons",pos:"DEL",ovr:79,nat:"🇦🇷",rarity:"epic",pac:72,sho:82,pas:68,contract:"2028"},
+ {name:"Omar Albornoz",pos:"EI",ovr:75,nat:"🇨🇴",rarity:"rare",pac:78,sho:62,pas:68,contract:"2027"},
+ {name:"Brandon Caicedo",pos:"DEL",ovr:74,nat:"🇨🇴",rarity:"rare",pac:77,sho:72,pas:60,contract:"2027"},
+ {name:"Leonardo Flores",pos:"MC",ovr:75,nat:"🇻🇪",rarity:"rare",pac:68,sho:65,pas:78,contract:"2027"},
+ {name:"Víctor Cantillo",pos:"MCD",ovr:77,nat:"🇨🇴",rarity:"rare",pac:65,sho:58,pas:86,contract:"Jun. 2027"},
+ {name:"Cristopher Fiermarín",pos:"POR",ovr:78,nat:"🇺🇾",rarity:"epic",pac:45,sho:20,pas:65,contract:"Jun. 2027"},
+ {name:"Diego Novoa",pos:"POR",ovr:73,nat:"🇨🇴",rarity:"common",pac:42,sho:20,pas:58,contract:"Jun. 2027"},
+ {name:"José Ortiz",pos:"DFC",ovr:76,nat:"🇨🇴",rarity:"rare",pac:64,sho:42,pas:67,contract:"2029"},
+ {name:"Carlos José García",pos:"DFC",ovr:75,nat:"🇨🇴",rarity:"rare",pac:67,sho:40,pas:66,contract:"2029"},
+ {name:"Juan Camilo Mosquera",pos:"LD",ovr:74,nat:"🇨🇴",rarity:"common",pac:78,sho:48,pas:68,contract:"2029"},
+ {name:"Aldair Zárate",pos:"MCD",ovr:75,nat:"🇨🇴",rarity:"rare",pac:70,sho:61,pas:73,contract:"2029"},
+ {name:"Nilzo Ramírez",pos:"MC",ovr:70,nat:"🇨🇴",rarity:"common",pac:72,sho:58,pas:69,contract:"Jun. 2027"}
+];
+const legends=[
+ {name:"José Américo Montanini",pos:"DEL",ovr:95,nat:"🇦🇷",rarity:"legend",pac:94,sho:96,pas:91,era:"Años 50 · La Bordadora",decade:"1950s",bio:"Ídolo histórico y máximo referente de las primeras grandes campañas del Leopardo.",photo:"https://www.vanguardia.com/resizer/v2/webmontaninibigcevl452941mg18182919jpg-HCT7RHW4HZCYLJAAEXWSKLRPZU.jpg?auth=54fbf7a94c1f84287cac5bad3f9b84b098bc7ae1ebd00dc5b47ad007533c1cc9&height=800&quality=70&smart=true&width=1200"},
+ {name:"Hermán 'Cuca' Aceros",pos:"DEL",ovr:94,nat:"🇨🇴",rarity:"legend",pac:89,sho:93,pas:88,era:"Años 60 · Mundialista",decade:"1960s",bio:"Figura de la generación de 1960 y mundialista con Colombia en Chile 1962.",photo:"https://portales.vanguardia.com/especiales-vanguardia/contenido/atletico-bucaramanga/atletico-bucaramanga/personajes-atletico-bucaramanga/Herman-Cuca-Aceros-3.jpg"},
+ {name:"Misael 'Papo' Flórez",pos:"MED",ovr:92,nat:"🇨🇴",rarity:"legend",pac:86,sho:82,pas:91,era:"Años 70 · Símbolo leopardo",decade:"1970s",bio:"Referente santandereano, protagonista de la campaña destacada de 1975."},
+ {name:"Luis 'Chonto' Herrera",pos:"DEF",ovr:89,nat:"🇨🇴",rarity:"legend",pac:84,sho:48,pas:78,era:"Años 80 · Referente defensivo",decade:"1980s",bio:"Uno de los nombres recordados por la afición entre los grandes jugadores históricos."},
+ {name:"Jesús 'Kiko' Barrios",pos:"DEL",ovr:91,nat:"🇨🇴",rarity:"legend",pac:88,sho:93,pas:80,era:"Años 90 · Goleador",decade:"1990s",bio:"Aportó goles en el regreso a Primera División de 1995."},
+ {name:"Orlando Ballesteros",pos:"DEL",ovr:88,nat:"🇨🇴",rarity:"legend",pac:87,sho:88,pas:78,era:"Años 2000 · Atacante",decade:"2000s",bio:"Uno de los delanteros recordados por la hinchada en la historia reciente del club."},
+ {name:"Sherman Cárdenas",pos:"MCO",ovr:90,nat:"🇨🇴",rarity:"legend",pac:82,sho:78,pas:92,era:"Años 2010 · Talento bumangués",decade:"2010s",bio:"Futbolista santandereano que tuvo etapas con el equipo y es muy recordado por la afición."},
+ {name:"Aldair Quintana",pos:"POR",ovr:91,nat:"🇨🇴",rarity:"legend",pac:48,sho:20,pas:76,era:"Años 2020 · Campeón 2024",decade:"2020s",bio:"Arquero protagonista de la histórica primera estrella de Liga en 2024."}
+];
+const coaches=[
+ {name:"Juan Barbieri",period:"Campaña de 1960",note:"Dirigió al equipo que alcanzó uno de sus primeros grandes terceros puestos."},
+ {name:"Víctor Pignarelli",period:"Campaña de 1975",note:"Condujo al Leopardo a la fase final del campeonato."},
+ {name:"Ricardo Pegnotti",period:"Final de 1977",note:"Técnico del equipo que alcanzó la primera final de Liga del club."},
+ {name:"Hugo Gallego",period:"Ascenso de 1995",note:"Lideró al equipo al título de la categoría B y al regreso a Primera."},
+ {name:"Humberto 'Tucho' Ortiz",period:"Años 90",note:"Entrenador recordado por sus campañas con el equipo en esa década."},
+ {name:"Carlos Mario Hoyos",period:"Subcampeón de 1997",note:"Dirigió la campaña que llevó al Bucaramanga a la Copa Libertadores."},
+ {name:"Flabio Torres",period:"Temporada 2016",note:"Condujo al equipo en su regreso a Primera y hasta las semifinales."},
+ {name:"Rafael Dudamel",period:"Primera estrella · 2024",note:"Director técnico del equipo campeón de la Liga BetPlay 2024-I."},
+ {name:"Pablo Peirano",period:"Temporada 2026",note:"Entrenador del equipo durante la temporada 2026; su ciclo queda registrado en esta edición."}
+];
+const playerPhotos={
+ "Luciano Pons":"https://cloudfront-us-east-1.images.arcpublishing.com/prisaradioco/KQ54MGLMQRG3ZPYNPATV3WI6WM.jpg",
+ "Fabián Sambueza":"https://i.alerta.com.co/alerta_tolima_prod/public/2024-06/psx_20240615_225427.jpg?r=1_1",
+ "Fredy Hinestroza":"https://cloudfront-us-east-1.images.arcpublishing.com/elespectador/MLP3VRTHI5GQ3IRGC6CRTLK5NU.png",
+ "Aldair Quintana":"https://www.vanguardia.com/resizer/v2/aldair-quintana-DMNYCHUUBFDIPP3TCSYQVLB6M4.jpg?auth=e55d928cb1cc4948e3747ccdc088c0965381334c5937e626f2636c525c02904e&height=729&quality=70&smart=true&width=1200"
+};
+let coins=1000,owned=[],xi=[],dailyDate=null,matchDate=null,packCount=0,claimedMissions=[],competitionProgress={liga:0,copa:0,libertadores:0,sudamericana:0},playedMatches=[],careerTitles=[];
+let matchStats={wins:0,draws:0,losses:0};
+let stadiumLevel=1,fans=1000,youthPlayers=[],selectedKit="Local clásico",marketRefresh=0;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("leopardo2027",JSON.stringify({coins,owned,xi,dailyDate,matchDate,packCount,claimedMissions,competitionProgress,playedMatches,careerTitles,stadiumLevel,fans,youthPlayers,selectedKit,marketRefresh,matchStats}))}catch(e){}}
+function load(){try{let d=JSON.parse(localStorage.getItem("leopardo2027")||"null");if(d){coins=d.coins??1000;owned=d.owned||[];xi=d.xi||[];dailyDate=d.dailyDate||null;matchDate=d.matchDate||null;packCount=d.packCount||0;claimedMissions=d.claimedMissions||[];competitionProgress=d.competitionProgress||{liga:0,copa:0,libertadores:0,sudamericana:0};playedMatches=d.playedMatches||[];careerTitles=d.careerTitles||[];stadiumLevel=d.stadiumLevel||1;fans=d.fans||1000;youthPlayers=d.youthPlayers||[];selectedKit=d.selectedKit||"Local clásico";marketRefresh=d.marketRefresh||0;matchStats=d.matchStats||{wins:0,draws:0,losses:0}}}catch(e){}}
+function fmt(n){return n.toLocaleString("es-CO")}
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function stats(){$("coins").textContent=fmt(coins);$("count").textContent=owned.length;$("collectionCount").textContent=owned.length+" cartas";let selected=xi.map(id=>owned.find(p=>p.id===id)).filter(Boolean);$("average").textContent=selected.length?Math.round(selected.reduce((a,p)=>a+p.ovr,0)/selected.length):"—"}
+function cardHTML(p){let photo=p.photo||playerPhotos[p.name];let portrait=photo?`<img src="${photo}" alt="Foto de ${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${p.name.split(" ").map(x=>x[0]).slice(0,2).join("")}'">`:p.name.split(" ").map(x=>x[0]).slice(0,2).join("");return `<div class="card ${p.rarity}" onclick="togglePlayer(${p.id})"><span class="ovr">${p.ovr}</span><span class="flag">${p.nat}</span><div class="portrait">${portrait}</div><div><div class="name">${p.name}</div><div class="pos">${p.pos} · ${p.rarity.toUpperCase()}${p.contract?` · VÍNCULO ${p.contract}`:""}</div><div class="attrs"><span>RIT ${p.pac}</span><span>TIR ${p.sho}</span><span>PAS ${p.pas}</span></div></div></div>`}
+function renderLegendGallery(){$("legendGallery").innerHTML=legends.map(p=>{let photo=p.photo;let portrait=photo?`<img src="${photo}" alt="Foto de ${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${p.name.split(" ").map(x=>x[0]).slice(0,2).join("")}'">`:p.name.split(" ").map(x=>x[0]).slice(0,2).join("");return `<div class="card legend"><span class="ovr">${p.ovr}</span><span class="flag">${p.nat}</span><div class="portrait">${portrait}</div><div><div class="name">${p.name}</div><div class="pos">${p.era}</div><div class="attrs"><span>RIT ${p.pac}</span><span>TIR ${p.sho}</span><span>PAS ${p.pas}</span></div><p style="font-size:10px;text-align:center;font-weight:700">${p.bio}</p></div></div>`}).join("");$("coachGallery").innerHTML=coaches.map(c=>`<div class="reward"><div class="big">🧠</div><h3>${c.name}</h3><p><b>${c.period}</b></p><p class="hint">${c.note}</p></div>`).join("");renderSquad2027()}
+function renderSquad2027(){
+ const active=players.map(p=>`<div class="reward"><h3>${p.name}</h3><p class="hint">${p.pos} · Vínculo reportado: ${p.contract}</p><p class="hint">Carta de juego: ${p.ovr} GRL</p></div>`).join("");
+ $("confirmed2027").innerHTML=active;
+ const expiring=[
+  ["Aldair Gutiérrez","Contrato hasta 31/12/2026"],["Carlos Romaña","Contrato hasta 31/12/2026"],["Kevin Londoño","Contrato hasta 31/12/2026"],["Fabry Castro","Contrato hasta 31/12/2026"],["Luis Vásquez","Contrato hasta 31/12/2026"],["Jhon Fredy Salazar","Préstamo termina 31/12/2026; sus derechos pertenecen a Junior"],["Fabián Sambueza","Contrato termina en 2026; renovación pendiente según reporte"]
+ ];
+ $("expiring2026").innerHTML=expiring.map(x=>`<div class="reward"><h3>${x[0]}</h3><p class="hint">${x[1]}</p><p class="hint">Estado: continuidad no confirmada.</p></div>`).join("");
+}
+function duplicateCount(name){return owned.filter(p=>p.name===name).length}
+function render(){stats();renderManager();renderYouth();renderKits();$("cards").innerHTML=owned.map(p=>`<div>${cardHTML(p)}${duplicateCount(p.name)>1 && owned.findIndex(x=>x.name===p.name)!==owned.indexOf(p)?`<div class="sellrow"><button onclick="sellDuplicate(${p.id},event)">Vender repetida · 100 🪙</button></div>`:""}</div>`).join("");$("empty").style.display=owned.length?"none":"block";renderPitch();renderEarn();renderCareerTrophies();renderMatchStats()}
+function renderMatchStats(){
+ const box=$("seasonStats");if(!box)return;
+ box.textContent=`📊 Balance: ${matchStats.wins} victorias · ${matchStats.draws} empates · ${matchStats.losses} derrotas`;
+}
+
+function toast(t){$("toast").textContent=t}
+function openPack(cost){if(coins<cost){$("packMessage").textContent="No tienes suficientes monedas. Ve a Ganar monedas para conseguir más.";return}coins-=cost;let pool=cost===600?legends:(cost===250?players.filter(p=>["common","rare","epic"].includes(p.rarity)):players.filter(p=>p.rarity!=="common"));let p=pool[Math.floor(Math.random()*pool.length)];let copy={...p,id:Date.now()+Math.floor(Math.random()*99999)};owned.push(copy);packCount++;$("packMessage").textContent="¡Sobre abierto! Has conseguido a "+p.name+"."; if(cost===600)$("legendMessage").textContent="¡Nueva leyenda conseguida: "+p.name+"!"; $("newCard").innerHTML=cardHTML(copy);render();save()}
+function togglePlayer(id){let p=owned.find(x=>x.id===id);if(!p)return;let i=xi.indexOf(id);if(i>=0){xi.splice(i,1);toast(p.name+" salió del once.");}else if(xi.length<11){xi.push(id);toast(p.name+" fue añadido a tu once.");}else{toast("Tu once ya tiene 11 jugadores. Quita uno primero.");}render();save()}
+function renderPitch(){let labels=["DEL","EI","MCO","ED","MC","MC","LI","DFC","DFC","LD","POR"];$("pitch").innerHTML=labels.map((label,n)=>{let p=owned.find(x=>x.id===xi[n]);return `<div class="slot ${p?"":"empty"}" onclick="${p?`togglePlayer(${p.id})`:''}">${p?`<b>${p.name}</b><small>${p.pos} · ${p.ovr}</small>`:`<b>${label}</b><small>Espacio ${n+1}</small>`}</div>`}).join("")}
+function clearSquad(){xi=[];render();save();toast("Alineación vaciada.")}
+function autoSquad(){xi=owned.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,11).map(p=>p.id);render();save();toast("Tu mejor XI está listo.")}
+function claimDaily(){if(dailyDate===today())return;$("earnMessage").textContent="¡Reclamaste 200 monedas de recompensa diaria!";coins+=200;dailyDate=today();render();save()}
+function playDailyMatch(){
+ if(matchDate===today())return;
+ matchDate=today();
+ const rivalGoals=Math.floor(Math.random()*4),myGoals=Math.floor(Math.random()*4);
+ let resultText="",reward=0;
+ if(myGoals>rivalGoals){matchStats.wins++;reward=100;resultText="¡Victoria Leoparda!";}
+ else if(myGoals===rivalGoals){matchStats.draws++;reward=60;resultText="Empate. Partido igualado.";}
+ else{matchStats.losses++;reward=25;resultText="Derrota. Esta vez el rival fue superior. ¡A recuperarse!";}
+ coins+=reward;
+ $("earnMessage").textContent=`${resultText} Bucaramanga ${myGoals} - ${rivalGoals} rival. Recibiste ${reward} monedas.`;
+ render();save()
+}
+function sellDuplicate(id,event){if(event)event.stopPropagation();let index=owned.findIndex(p=>p.id===id);if(index<0)return;let p=owned[index];if(owned.findIndex(x=>x.name===p.name)===index){toast("No puedes vender la última copia de esta carta.");return}xi=xi.filter(x=>x!==id);owned.splice(index,1);coins+=100;toast("Vendiste la repetida de "+p.name+" por 100 monedas.");render();save()}
+const missions=[
+ {id:"cards3",title:"Coleccionista",desc:"Consigue 3 cartas.",reward:150,progress:()=>Math.min(owned.length,3),goal:3,done:()=>owned.length>=3},
+ {id:"lineup",title:"Once listo",desc:"Arma un once titular de 11 jugadores.",reward:200,progress:()=>Math.min(xi.length,11),goal:11,done:()=>xi.length>=11},
+ {id:"packs2",title:"Abre-sobres",desc:"Abre 2 sobres.",reward:150,progress:()=>Math.min(packCount,2),goal:2,done:()=>packCount>=2}
+];
+function claimMission(id){let m=missions.find(x=>x.id===id);if(!m||claimedMissions.includes(id)||!m.done())return;claimedMissions.push(id);coins+=m.reward;$("earnMessage").textContent="¡Misión "+m.title+" completada! Ganaste "+m.reward+" monedas.";render();save()}
+function renderEarn(){$("dailyBtn").disabled=dailyDate===today();$("dailyBtn").textContent=dailyDate===today()?"Reclamada hoy":"Reclamar 200";$("matchBtn").disabled=matchDate===today();$("matchBtn").textContent=matchDate===today()?"Jugado hoy":"Jugar partido";$("missions").innerHTML=missions.map(m=>{let done=m.done(),claimed=claimedMissions.includes(m.id),progress=m.progress();return `<div class="reward"><h3>${m.title}</h3><p class="hint">${m.desc}</p><div class="progress"><span style="width:${progress/m.goal*100}%"></span></div><p class="hint">${progress}/${m.goal} · Premio: ${m.reward} monedas</p><button class="${done&&!claimed?"primary":""}" ${!done||claimed?"disabled":""} onclick="claimMission('${m.id}')">${claimed?"Reclamada":done?"Reclamar premio":"En progreso"}</button></div>`}).join("")}
+
+const competitions={
+ liga:{title:"Liga BetPlay",reward:350,rivals:["Atlético Nacional","Millonarios","Junior","Santa Fe","Deportes Tolima","América de Cali","Deportivo Cali","Once Caldas"]},
+ copa:{title:"Copa Colombia",reward:500,rivals:["Real Santander","Alianza FC","Deportivo Pasto","Independiente Medellín","Junior","Atlético Nacional"]},
+ libertadores:{title:"Copa Libertadores",reward:600,rivals:["River Plate","Boca Juniors","Flamengo","Palmeiras","Racing Club","Peñarol"]},
+ sudamericana:{title:"Copa Sudamericana",reward:550,rivals:["Corinthians","Lanús","Independiente","Universidad de Chile","LDU Quito","Defensa y Justicia"]}
+};
+function startCompetition(key){
+ const c=competitions[key],idx=competitionProgress[key]||0;
+ const area=$("competitionArea");
+ if(idx>=c.rivals.length){area.innerHTML=`<div class="reward"><h3>🏆 ¡Torneo completado!</h3><p class="hint">Has terminado ${c.title}. Puedes volver a jugarlo reiniciando la temporada.</p><button onclick="resetCompetition('${key}')">Reiniciar torneo</button></div>`;return}
+ const rival=c.rivals[idx],matchKey=key+"-"+idx,done=playedMatches.includes(matchKey);
+ area.innerHTML=`<div class="reward"><div class="hint">${c.title} · Partido ${idx+1} de ${c.rivals.length}</div><h3>🐆 Atlético Bucaramanga vs ${rival}</h3><p class="hint">Premio máximo por victoria: ${c.reward} monedas. Tu media actual: ${xi.length?Math.round(xi.map(id=>owned.find(p=>p.id===id)?.ovr||0).reduce((a,b)=>a+b,0)/xi.length):0}.</p><button class="primary" ${done?"disabled":""} onclick="playCompetitionMatch('${key}')">${done?"Partido jugado":"JUGAR PARTIDO"}</button></div>`;
+}
+function playCompetitionMatch(key){
+ const c=competitions[key],idx=competitionProgress[key]||0,matchKey=key+"-"+idx;
+ if(playedMatches.includes(matchKey))return;
+ if(xi.length<1){$("matchResult").textContent="Primero añade al menos un jugador a tu once en la pestaña Mi equipo.";return}
+ const avg=xi.map(id=>owned.find(p=>p.id===id)?.ovr||50).reduce((a,b)=>a+b,0)/xi.length;
+ const rival=c.rivals[idx];
+ // La media del once influye, pero el azar permite victorias, empates y derrotas.
+ const rivalStrength=65+Math.random()*25;
+ const myChance=Math.max(0.22,Math.min(0.72,0.50+(avg-rivalStrength)/100));
+ const roll=Math.random();
+ let myGoals,rivalGoals,reward=0,outcome="";
+ if(roll<myChance){
+   myGoals=1+Math.floor(Math.random()*3);rivalGoals=Math.floor(Math.random()*myGoals);
+   matchStats.wins++;reward=c.reward;outcome="¡VICTORIA LEOPARDA!";
+ }else if(roll<myChance+0.22){
+   myGoals=Math.floor(Math.random()*3);rivalGoals=myGoals;
+   matchStats.draws++;reward=Math.round(c.reward*.45);outcome="EMPATE. Un punto para el Leopardo.";
+ }else{
+   rivalGoals=1+Math.floor(Math.random()*3);myGoals=Math.floor(Math.random()*rivalGoals);
+   matchStats.losses++;reward=Math.round(c.reward*.2);outcome="DERROTA. Esta vez ganó el rival. ¡A levantar cabeza!";
+ }
+ coins+=reward;playedMatches.push(matchKey);competitionProgress[key]=idx+1;
+ $("matchResult").textContent=`${outcome} Atlético Bucaramanga ${myGoals} - ${rivalGoals} ${rival}. Premio: ${fmt(reward)} monedas.`;
+ render();save();startCompetition(key);
+}
+function resetCompetition(key){competitionProgress[key]=0;playedMatches=playedMatches.filter(x=>!x.startsWith(key+"-"));save();startCompetition(key);$("matchResult").textContent="¡Nueva temporada de "+competitions[key].title+"!";}
+function renderCareerTrophies(){
+ const box=$("careerTrophies");if(!box)return;
+ if(!careerTitles.length){box.innerHTML='<div class="reward"><div class="big">🏟️</div><h3>Aún no tienes títulos</h3><p class="hint">Completa una competición en el modo Partidos para estrenar tu vitrina.</p></div>';return}
+ box.innerHTML=careerTitles.map(t=>`<div class="reward"><div class="big">🏆</div><h3>${t.name}</h3><p class="hint">Temporada ${t.season} · Título conseguido en tu partida.</p></div>`).join("");
+}
+function showTab(id){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));["collection","packs","squad","earn","matches","legends","squad2027","manager","academy","museum","kits","history","trophies","account"].forEach(k=>$(k).classList.toggle("hidden",k!==id));if(id==="manager")renderManager();}
+const marketPlayers=[
+ {name:"Mateo Rincón",pos:"MCO",nat:"🇨🇴",ovr:72,pac:70,sho:68,pas:75,cost:450},
+ {name:"Samuel Duarte",pos:"DFC",nat:"🇨🇴",ovr:70,pac:62,sho:38,pas:65,cost:350},
+ {name:"Nicolás Vera",pos:"DEL",nat:"🇦🇷",ovr:74,pac:79,sho:73,pas:61,cost:550}
+];
+function renderManager(){if(!$('marketList'))return;$('budgetView').textContent=fmt(coins);$('stadiumView').textContent=stadiumLevel;$('fansView').textContent=fmt(fans);$('marketList').innerHTML=marketPlayers.map((p,i)=>`<div class="reward"><h3>${p.name}</h3><p class="hint">${p.pos} · ${p.ovr} GRL · Jugador ficticio</p><b>${p.cost} 🪙</b><p><button class="primary" onclick="buyMarket(${i})">Contratar</button></p></div>`).join('');const upgrades=[{name:'Mejorar tribunas',cost:500,desc:'Aumenta la capacidad y el nivel del estadio.'},{name:'Iluminación moderna',cost:700,desc:'Mejora la experiencia de los partidos nocturnos.'},{name:'Zona de entrenamiento',cost:900,desc:'Prepara mejor a tu plantilla.'}];$('stadiumList').innerHTML=upgrades.map((u,i)=>`<div class="reward"><h3>${u.name}</h3><p class="hint">${u.desc}</p><b>${u.cost} 🪙</b><p><button class="primary" onclick="upgradeStadium(${i})">Comprar mejora</button></p></div>`).join('')}
+function buyMarket(i){let p=marketPlayers[i];if(coins<p.cost){$('managerMessage').textContent='No tienes monedas suficientes. Completa partidos o misiones.';return}coins-=p.cost;owned.push({...p,rarity:'rare',id:Date.now()+Math.floor(Math.random()*99999),contract:'2029',market:true});$('managerMessage').textContent='¡Contrataste a '+p.name+'! Ya está en Mis cartas.';render();save()}
+function upgradeStadium(i){let u=[{name:'Mejorar tribunas',cost:500},{name:'Iluminación moderna',cost:700},{name:'Zona de entrenamiento',cost:900}][i];if(coins<u.cost){$('managerMessage').textContent='No tienes monedas suficientes para esta mejora.';return}coins-=u.cost;stadiumLevel++;$('managerMessage').textContent='¡Mejora comprada: '+u.name+'! Nivel de estadio '+stadiumLevel+'.';render();save()}
+function growFans(){if(coins<200){$('fansMessage').textContent='Necesitas 200 monedas.';return}coins-=200;fans+=250+stadiumLevel*25;$('fansMessage').textContent='¡La campaña fue un éxito! Ahora tienes '+fmt(fans)+' seguidores.';render();save()}
+function scoutYouth(){if(coins<300){$('academyMessage').textContent='No tienes monedas suficientes. Gana algunas en Partidos.';return}coins-=300;let names=['Santiago Pérez','Juan Esteban Rojas','Daniel Gómez','Tomás Ramírez','Andrés Suárez','Nicolás Torres'];let positions=['POR','DFC','LI','MC','MCO','DEL'];let n=names[Math.floor(Math.random()*names.length)],pos=positions[Math.floor(Math.random()*positions.length)],ovr=60+Math.floor(Math.random()*13);let y={name:n,pos,ovr,nat:'🇨🇴',rarity:'common',pac:55+Math.floor(Math.random()*20),sho:45+Math.floor(Math.random()*20),pas:50+Math.floor(Math.random()*20),id:Date.now()+Math.floor(Math.random()*99999),contract:'2030',youth:true};youthPlayers.push(y);$('academyMessage').textContent='¡Nueva promesa descubierta: '+n+' ('+pos+', '+ovr+' GRL)!';render();save()}
+function promoteYouth(id){let i=youthPlayers.findIndex(p=>p.id===id);if(i<0)return;owned.push(youthPlayers.splice(i,1)[0]);$('academyMessage').textContent='¡Juvenil promovido al primer equipo! Ya aparece en Mis cartas.';render();save()}
+function renderYouth(){if(!$('youthList'))return;$('youthList').innerHTML=youthPlayers.length?youthPlayers.map(p=>`<div class="reward"><h3>${p.name}</h3><p class="hint">${p.pos} · ${p.ovr} GRL · Canterano</p><button class="primary" onclick="promoteYouth(${p.id})">Promover al primer equipo</button></div>`).join(''):'<p class="hint">Todavía no has descubierto juveniles.</p>'}
+const kits=[['Local clásico','🟩','Verde y amarillo tradicional'],['Visitante','⬜','Diseño claro para jugar fuera'],['Tercera equipación','⬛','Diseño alternativo oscuro']];
+function renderKits(){if(!$('kitGallery'))return;$('kitGallery').innerHTML=kits.map(k=>`<div class="reward" style="text-align:center"><div style="font-size:54px">${k[1]}👕</div><h3>${k[0]}</h3><p class="hint">${k[2]}</p><button class="primary" onclick="chooseKit('${k[0]}')">${selectedKit===k[0]?'Seleccionado':'Elegir uniforme'}</button></div>`).join('');$('kitMessage').textContent='Uniforme seleccionado: '+selectedKit+'. Diseños conceptuales no oficiales.'}
+function chooseKit(name){selectedKit=name;renderKits();save()}
+function exportSave(){
+ const data={coins,owned,xi,dailyDate,matchDate,packCount,claimedMissions,competitionProgress,playedMatches,careerTitles,stadiumLevel,fans,youthPlayers,selectedKit,marketRefresh,matchStats,backupVersion:3};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mi-progreso-leopardo-cards.json";a.click();URL.revokeObjectURL(url);
+ $("accountMessage").textContent="Copia descargada. Pasa ese archivo al otro dispositivo y usa Importar mi progreso.";
+}
+function importSave(){
+ const file=$("restoreFile").files[0];if(!file){$("accountMessage").textContent="Primero selecciona tu archivo de respaldo.";return}
+ const reader=new FileReader();
+ reader.onload=()=>{try{
+  const d=JSON.parse(reader.result);if(!d||!Array.isArray(d.owned)||typeof d.coins!=="number")throw new Error("Archivo inválido");
+  coins=d.coins;owned=d.owned;xi=Array.isArray(d.xi)?d.xi:[];dailyDate=d.dailyDate||null;matchDate=d.matchDate||null;packCount=d.packCount||0;claimedMissions=d.claimedMissions||[];competitionProgress=d.competitionProgress||{liga:0,copa:0,libertadores:0,sudamericana:0};playedMatches=d.playedMatches||[];careerTitles=d.careerTitles||[];stadiumLevel=d.stadiumLevel||1;fans=d.fans||1000;youthPlayers=d.youthPlayers||[];selectedKit=d.selectedKit||"Local clásico";marketRefresh=d.marketRefresh||0;matchStats=d.matchStats||{wins:0,draws:0,losses:0};
+  save();render();renderLegendGallery();$("accountMessage").textContent="¡Partida restaurada correctamente en este dispositivo!";
+ }catch(e){$("accountMessage").textContent="No se pudo importar: el archivo no parece ser una copia válida de Leopardo Cards."}};
+ reader.readAsText(file);
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+load();render();renderLegendGallery();
+</script>
+</body></html>
